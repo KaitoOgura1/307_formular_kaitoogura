@@ -1,86 +1,157 @@
+* {
+  box-sizing: border-box;
+}
 
-const formular = document.getElementById("spendenFormular");
+body {
+  margin: 0;
+  background: #edf3fb;
+  color: #15294a;
+  font: 1rem/1.55 system-ui, sans-serif;
+}
 
-formular.addEventListener("submit", function(event) {
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: white;
+}
 
-    event.preventDefault();
+.intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(1.5rem, 5vw, 4rem);
+  background: #12366b;
+  color: white;
+}
 
-    // Formularwerte auslesen
+.intro p {
+  max-width: 40ch;
+}
 
-    const vorname =
-        document.getElementById("vorname").value;
+.eyebrow {
+  color: #ffdc56;
+  font-weight: 700;
+}
 
-    const nachname =
-        document.getElementById("nachname").value;
+h1 {
+  margin: 1rem 0 1.5rem;
+  font-size: clamp(2.35rem, 5vw, 4.4rem);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
 
-    const email =
-        document.getElementById("email").value;
+h2 {
+  margin: 0;
+  font-size: 1.65rem;
+}
 
-    const telefon =
-        document.getElementById("telefon").value;
+p {
+  margin: 0;
+}
 
-    const betrag =
-        document.getElementById("betrag").value;
+form {
+  display: grid;
+  align-content: center;
+  gap: 1rem;
+  padding: clamp(1.5rem, 4vw, 3rem);
+}
 
-    const nachricht =
-        document.getElementById("nachricht").value;
+label {
+  font-weight: 650;
+}
 
-    const einwilligung =
-        document.getElementById("einwilligung").checked;
+.field {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
 
-    // Betrag überprüfen
+.details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
 
-    if (Number(betrag) <= 0) {
+input, select, button {
+  font: inherit;
+}
 
-        alert("Bitte gib einen gültigen Spendenbetrag ein.");
+input:not([type="checkbox"]), select {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #7789a6;
+  border-radius: 0;
+  background: white;
+  color: inherit;
+}
 
-        return;
-    }
+.presets {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
 
-    // Einwilligung überprüfen
+button {
+  min-height: 2.8rem;
+  padding: 0.5rem 0.35rem;
+  border: 1px solid #7789a6;
+  border-radius: 0;
+  background: #f2f6fc;
+  color: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
 
-    if (!einwilligung) {
+button:hover,
+button[aria-pressed="true"],
+button[type="submit"] {
+  background: #ffdc56;
+  border-color: #715700;
+}
 
-        alert("Bitte stimme der Kontaktaufnahme zu.");
+button[type="submit"]:hover {
+  background: #ffd02c;
+}
 
-        return;
-    }
+:focus-visible {
+  outline: 3px solid #245dba;
+  outline-offset: 3px;
+}
 
-    // E-Mail vorbereiten
+.check {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  font-weight: 400;
+}
 
-    const betreff = encodeURIComponent(
-        "Neue Spendenanfrage"
-    );
+.check input {
+  flex-shrink: 0;
+}
 
-    const text = encodeURIComponent(
+small, #status {
+  color: #425674;
+}
 
-        "Neue Spendenanfrage\n\n" +
+#status:empty {
+  display: none;
+}
 
-        "Vorname: " + vorname + "\n" +
+/* Tablet und Handy */
+@media (max-width: 56rem) {
+  main {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+}
 
-        "Nachname: " + nachname + "\n" +
-
-        "E-Mail: " + email + "\n" +
-
-        "Telefon: " + telefon + "\n" +
-
-        "Spendenbetrag: CHF " + betrag + "\n" +
-
-        "Nachricht: " + nachricht
-
-    );
-
-    // Nachricht anzeigen
-
-    document.getElementById("meldung").textContent =
-        "Dein E-Mail-Programm wird geöffnet. Bitte sende die Nachricht ab.";
-
-    // E-Mail-Programm öffnen
-
-    window.location.href =
-        "mailto:DEINE-EMAIL@BEISPIEL.CH?subject=" +
-        betreff +
-        "&body=" +
-        text;
-
-});
+/* Kleine Handys */
+@media (max-width: 35rem) {
+  .details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

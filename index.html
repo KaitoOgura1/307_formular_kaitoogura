@@ -1,73 +1,83 @@
-<!DOCTYPE html>
-<html lang="de">
+<!doctype html>
+<html lang="de-CH">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="style/style.css">
-    </head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Volleyball-Nachwuchs unterstützen</title>
+  <link rel="stylesheet" href="style/style.css">
+  <script src="script/script.js" defer></script>
+</head>
 <body>
-        <div class="donation-container">
+  <main>
+    <header class="intro">
+      <p class="eyebrow">Volleyball-Nachwuchs fördern</p>
+      <h1>Hilf mir, im Volleyball weiterzukommen</h1>
+      <p>
+        Ich spiele Volleyball. Deine Spende hilft mir, Trainingskosten,
+        Ausrüstung und die Anreise zu Spielen und Turnieren zu finanzieren.
+        Wenn du mich mit einer Spende unterstützt, bringe ich auf Wunsch
+        deinen Namen oder den Namen deines Unternehmens auf meinem Trikot an.
+      </p>
+    </header>
 
-    <div class="header">
-        <div class="heart">♥</div>
-        <h1>Gemeinsam Gutes tun</h1>
-        <p>Jede Spende zählt. Vielen Dank für deine Unterstützung!</p>
-    </div>
+    <form id="donationForm" aria-labelledby="form-title">
+      <h2 id="form-title">Deine Unterstützung</h2>
 
-    <form id="donationForm">
+      <div class="field">
+        <label for="amount">Spendenbetrag in CHF</label>
 
-        <h2>Deine Spende</h2>
-
-        <label for="amount">Spendenbetrag (CHF)</label>
-        <div class="amount-input">
-            <input
-                type="number"
-                id="amount"
-                placeholder="Betrag eingeben"
-                min="0.01"
-                step="0.01"
-                required
-            >
-            <span>CHF</span>
+        <div class="presets" role="group" aria-label="Vorgeschlagene Beträge">
+          <button type="button" data-amount="20" aria-pressed="false">20 CHF</button>
+          <button type="button" data-amount="50" aria-pressed="false">50 CHF</button>
+          <button type="button" data-amount="100" aria-pressed="false">100 CHF</button>
         </div>
 
-        <p class="info">Du entscheidest selbst, wie viel du spenden möchtest.</p>
+        <input
+          id="amount"
+          type="number"
+          inputmode="decimal"
+          min="0.01"
+          step="0.01"
+          placeholder="Eigenen Betrag eingeben"
+          required
+        >
+      </div>
 
-        <h2>Persönliche Angaben</h2>
+      <div class="details">
+        <div class="field">
+          <label for="name">Vor- und Nachname</label>
+          <input id="name" type="text" autocomplete="name" required>
+        </div>
 
-        <label for="name">Vor- und Nachname</label>
-        <input type="text" id="name" placeholder="Max Muster" required>
+        <div class="field">
+          <label for="email">E-Mail-Adresse</label>
+          <input id="email" type="email" autocomplete="email" required>
+        </div>
+      </div>
 
-        <label for="email">E-Mail-Adresse</label>
-        <input type="email" id="email" placeholder="max@beispiel.ch" required>
-
-        <h2>Zahlungsmethode</h2>
-
+      <div class="field">
+        <label for="payment">Zahlungsmethode</label>
         <select id="payment" required>
-            <option value="">Bitte auswählen</option>
-            <option value="TWINT">TWINT</option>
-            <option value="Kreditkarte">Kreditkarte</option>
-            <option value="PayPal">PayPal</option>
-            <option value="Banküberweisung">Banküberweisung</option>
+          <option value="">Bitte auswählen</option>
+          <option value="TWINT">TWINT</option>
+          <option value="Kreditkarte">Kreditkarte</option>
         </select>
+      </div>
 
-        <div class="privacy">
-            <input type="checkbox" id="privacy" required>
-            <label for="privacy">
-                Ich habe die Datenschutzerklärung gelesen.
-            </label>
-        </div>
+      <label class="check">
+        <input id="privacy" type="checkbox" required>
+        <span>Ich möchte meine Angaben für diese Spendenanfrage per E-Mail übermitteln.</span>
+      </label>
 
-        <button type="submit">Jetzt spenden ❤️</button>
+      <button type="submit">Spendenanfrage per E-Mail öffnen</button>
 
-        <p class="secure">Vielen Dank für deine Unterstützung!</p>
+      <small>
+        Du sendest den Entwurf selbst aus deinem E-Mail-Programm.
+        Die Zahlungsdetails erhältst du per Antwort.
+      </small>
 
+      <p id="status" role="status"></p>
     </form>
-</div>
-
-
-
-<script src="script/script.js"></script>
+  </main>
 </body>
 </html>
