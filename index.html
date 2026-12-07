@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style/style.css">
+    </head>
+<body>
+        <div class="donation-container">
+
+    <div class="header">
+        <div class="heart">♥</div>
+        <h1>Gemeinsam Gutes tun</h1>
+        <p>Jede Spende zählt. Vielen Dank für deine Unterstützung!</p>
+    </div>
+
+    <form id="donationForm">
+
+        <h2>Deine Spende</h2>
+
+        <label for="amount">Spendenbetrag (CHF)</label>
+        <div class="amount-input">
+            <input
+                type="number"
+                id="amount"
+                placeholder="Betrag eingeben"
+                min="0.01"
+                step="0.01"
+                required
+            >
+            <span>CHF</span>
+        </div>
+
+        <p class="info">Du entscheidest selbst, wie viel du spenden möchtest.</p>
+
+        <h2>Persönliche Angaben</h2>
+
+        <label for="name">Vor- und Nachname</label>
+        <input type="text" id="name" placeholder="Max Muster" required>
+
+        <label for="email">E-Mail-Adresse</label>
+        <input type="email" id="email" placeholder="max@beispiel.ch" required>
+
+        <h2>Zahlungsmethode</h2>
+
+        <select id="payment" required>
+            <option value="">Bitte auswählen</option>
+            <option value="TWINT">TWINT</option>
+            <option value="Kreditkarte">Kreditkarte</option>
+            <option value="PayPal">PayPal</option>
+            <option value="Banküberweisung">Banküberweisung</option>
+        </select>
+
+        <div class="privacy">
+            <input type="checkbox" id="privacy" required>
+            <label for="privacy">
+                Ich habe die Datenschutzerklärung gelesen.
+            </label>
+        </div>
+
+        <button type="submit">Jetzt spenden ❤️</button>
+
+        <p class="secure">Vielen Dank für deine Unterstützung!</p>
+
+    </form>
+</div>
+
+
+
+<script src="script/script.js"></script>
+</body>
+</html>

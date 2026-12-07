@@ -1,0 +1,146 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f5f9;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+}
+
+.donation-container {
+    width: 100%;
+    max-width: 480px;
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.08);
+}
+
+.header {
+    background: linear-gradient(135deg, #176b55, #249b75);
+    color: white;
+    padding: 35px 25px;
+    text-align: center;
+}
+
+.heart {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.header h1 {
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.header p {
+    font-size: 14px;
+    line-height: 1.5;
+    opacity: 0.9;
+}
+
+form {
+    padding: 30px 25px;
+}
+
+h2 {
+    font-size: 19px;
+    color: #20352e;
+    margin: 10px 0 20px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    color: #34443e;
+    margin-bottom: 8px;
+}
+
+input:not([type="checkbox"]),
+select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #dce5e0;
+    border-radius: 9px;
+    font-size: 15px;
+    margin-bottom: 18px;
+    outline: none;
+    background: #fff;
+}
+
+input:focus,
+select:focus {
+    border-color: #249b75;
+}
+
+.amount-input {
+    position: relative;
+}
+
+.amount-input input {
+    padding-right: 65px;
+}
+
+.amount-input span {
+    position: absolute;
+    right: 15px;
+    top: 14px;
+    color: #249b75;
+    font-weight: bold;
+}
+
+.info {
+    color: #7a8982;
+    font-size: 13px;
+    margin-top: -10px;
+    margin-bottom: 25px;
+}
+
+.privacy {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 10px 0 25px;
+}
+
+.privacy input {
+    margin-top: 3px;
+}
+
+.privacy label {
+    font-weight: normal;
+    line-height: 1.4;
+}
+
+button {
+    width: 100%;
+    border: none;
+    padding: 16px;
+    border-radius: 10px;
+    background: #208b68;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #176b55;
+    transform: translateY(-2px);
+}
+
+.secure {
+    text-align: center;
+    font-size: 12px;
+    color: #89968f;
+    margin-top: 20px;
+}
